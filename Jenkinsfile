@@ -5,7 +5,7 @@ pipeline {
 
         stage('Clone Project') {
             steps {
-                git 'https://gitlab1.rpsconsulting.in/25SUB5934_U23/zenkintesting'
+                git 'https://github.com/Rithwikreddy15/jenkinstesting'
             }
         }
 

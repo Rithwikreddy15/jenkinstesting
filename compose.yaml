@@ -1,0 +1,16 @@
+services:
+
+  gateway:
+    build: ./gateway
+    ports:
+      - "9000:9000"
+
+  ticketservice:
+    build: ./ticketservices
+    ports:
+      - "8000:9090"
+
+  userservice:
+    build: ./userservices
+    ports:
+      - "8001:9002"

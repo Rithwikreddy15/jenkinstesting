@@ -1,45 +1,45 @@
-name: Microservices CI Pipeline
+# name: Microservices CI Pipeline
 
-on:
-  push:
-    branches:
-      - master
+# on:
+#   push:
+#     branches:
+#       - master
 
-jobs:
+# jobs:
 
-  build:
+#   build:
 
-    runs-on: windows-latest
+#     runs-on: windows-latest
 
-    steps:
+#     steps:
 
-    - name: Checkout Repository
-      uses: actions/checkout@v4
+#     - name: Checkout Repository
+#       uses: actions/checkout@v4
 
-    - name: Setup Python
-      uses: actions/setup-python@v5
-      with:
-        python-version: '3.12'
+#     - name: Setup Python
+#       uses: actions/setup-python@v5
+#       with:
+#         python-version: '3.12'
 
-    - name: Create Virtual Environment
-      run: python -m venv venv
+#     - name: Create Virtual Environment
+#       run: python -m venv venv
 
-    - name: Install Ticket Service Dependencies
-      run: |
-        cd ticketservices
-        ..\venv\Scripts\pip install -r requirements.txt
+#     - name: Install Ticket Service Dependencies
+#       run: |
+#         cd ticketservices
+#         ..\venv\Scripts\pip install -r requirements.txt
 
-    - name: Install User Service Dependencies
-      run: |
-        cd userservices
-        ..\venv\Scripts\pip install -r requirements.txt
+#     - name: Install User Service Dependencies
+#       run: |
+#         cd userservices
+#         ..\venv\Scripts\pip install -r requirements.txt
 
-    - name: Run Ticket Service
-      run: |
-        cd ticketservices
-        ..\venv\Scripts\python ticket.py
+#     - name: Run Ticket Service
+#       run: |
+#         cd ticketservices
+#         ..\venv\Scripts\python ticket.py
 
-    - name: Run User Service
-      run: |
-        cd userservices
-        ..\venv\Scripts\python user.py
+#     - name: Run User Service
+#       run: |
+#         cd userservices
+#         ..\venv\Scripts\python user.py

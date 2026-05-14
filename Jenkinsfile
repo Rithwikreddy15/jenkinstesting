@@ -1,49 +1,82 @@
+// pipeline {
+//     agent any
+
+//     stages {
+
+//         stage('Clone Project') {
+//             steps {
+//                 git 'https://github.com/Rithwikreddy15/jenkinstesting'
+//             }
+//         }
+
+//         stage('Create Virtual Environment') {
+//             steps {
+//                 bat 'python -m venv venv'
+//             }
+//         }
+
+//         stage('Install Ticket Dependencies') {
+//             steps {
+//                 dir('ticketservices') {
+//                     bat '..\\venv\\Scripts\\pip install -r requirements.txt'
+//                 }
+//             }
+//         }
+
+//         stage('Install User Dependencies') {
+//             steps {
+//                 dir('userservices') {
+//                     bat '..\\venv\\Scripts\\pip install -r requirements.txt'
+//                 }
+//             }
+//         }
+
+//         stage('Run Ticket Service') {
+//             steps {
+//                 dir('ticketservices') {
+//                     bat 'start ..\\venv\\Scripts\\python ticket.py'
+//                 }
+//             }
+//         }
+
+//         stage('Run User Service') {
+//             steps {
+//                 dir('userservices') {
+//                     bat 'start ..\\venv\\Scripts\\python user.py'
+//                 }
+//             }
+//         }
+
+//     }
+// }
+
+
 pipeline {
     agent any
 
     stages {
 
-        stage('Clone Project') {
+        stage('Check Docker') {
             steps {
-                git 'https://github.com/Rithwikreddy15/jenkinstesting'
+                bat 'docker --version'
             }
         }
 
-        stage('Create Virtual Environment') {
+        stage('Build Containers') {
             steps {
-                bat 'python -m venv venv'
+                bat 'docker compose build'
             }
         }
 
-        stage('Install Ticket Dependencies') {
+        stage('Start Containers') {
             steps {
-                dir('ticketservices') {
-                    bat '..\\venv\\Scripts\\pip install -r requirements.txt'
-                }
+                bat 'docker compose up -d'
             }
         }
 
-        stage('Install User Dependencies') {
+        stage('Check Running Containers') {
             steps {
-                dir('userservices') {
-                    bat '..\\venv\\Scripts\\pip install -r requirements.txt'
-                }
-            }
-        }
-
-        stage('Run Ticket Service') {
-            steps {
-                dir('ticketservices') {
-                    bat 'start ..\\venv\\Scripts\\python ticket.py'
-                }
-            }
-        }
-
-        stage('Run User Service') {
-            steps {
-                dir('userservices') {
-                    bat 'start ..\\venv\\Scripts\\python user.py'
-                }
+                bat 'docker ps'
             }
         }
 

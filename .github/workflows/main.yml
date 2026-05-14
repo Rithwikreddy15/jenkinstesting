@@ -43,3 +43,38 @@
 #       run: |
 #         cd userservices
 #         ..\venv\Scripts\python user.py
+
+
+
+name: Docker Pipeline
+
+on:
+  push:
+    branches:
+      - master
+
+jobs:
+
+  docker-build:
+
+    runs-on: windows-latest
+
+    steps:
+
+    - name: Checkout Repository
+      uses: actions/checkout@v4
+
+    - name: Check Docker
+      run: docker --version
+
+    - name: Build Containers
+      run: docker compose build
+
+    - name: Start Containers
+      run: docker compose up -d
+
+    - name: Show Running Containers
+      run: docker ps
+
+    - name: Stop Containers
+      run: docker compose down
